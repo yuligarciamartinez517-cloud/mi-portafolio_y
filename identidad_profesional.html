@@ -89,14 +89,14 @@
   </main>
 
   <script>
+    const savedTheme = localStorage.getItem('yuridia_theme');
     const btn = document.getElementById('themeToggle');
+    if (savedTheme === 'light') { document.body.classList.add('light-mode'); btn.textContent = '🌙'; }
     btn.addEventListener('click', () => {
       document.body.classList.toggle('light-mode');
-      if(document.body.classList.contains('light-mode')) {
-        btn.textContent = '🌙';
-      } else {
-        btn.textContent = '☀️';
-      }
+      let isLight = document.body.classList.contains('light-mode');
+      btn.textContent = isLight ? '🌙' : '☀️';
+      localStorage.setItem('yuridia_theme', isLight ? 'light' : 'dark');
     });
   </script>
 
